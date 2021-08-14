@@ -23,7 +23,7 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Lista los productos
+        /// List the products
         /// </summary>
         [HttpGet]
         [ProducesResponseType(200)]
@@ -34,7 +34,7 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Registra un producto
+        /// Add a product
         /// </summary>
         [HttpPost]
         [ProducesResponseType(201)]
@@ -52,7 +52,7 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Actualiza un producto
+        /// Update a product
         /// </summary>
         [HttpPut("{id}")]
         [ProducesResponseType(200)]
@@ -84,7 +84,7 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Obtiene un producto
+        /// Get a product
         /// </summary>
         [HttpGet("{id}")]
         [ProducesResponseType(200)]
@@ -102,7 +102,7 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Elimina un producto
+        /// Delete a product
         /// </summary>
         [HttpDelete("{id}")]
         [ProducesResponseType(204)]

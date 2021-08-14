@@ -22,10 +22,10 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Inicia sesión a un usuario
+        /// Login a user
         /// </summary>
         [HttpPost]
-        [Route("login")]
+        [Route("Login")]
         [ProducesResponseType(200, Type = typeof(LoginResponse))]
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
@@ -42,11 +42,11 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Registra un usuario
+        /// Register a user
         /// </summary>
         [HttpPost]
         [HttpPost]
-        [Route("register")]
+        [Route("Register")]
         [ProducesResponseType(201)]
         [ProducesResponseType(400)]
         [ProducesResponseType(409)]
@@ -63,10 +63,10 @@ namespace Shop.Api.Controllers
         }
 
         /// <summary>
-        /// Cambia la contraseña del usuario
+        /// Change user password
         /// </summary>
         [HttpPost]
-        [Route("change_password")]
+        [Route("ChangePassword")]
         [Authorize]
         [ProducesResponseType(200)]
         [ProducesResponseType(400)]
