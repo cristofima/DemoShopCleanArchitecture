@@ -10,64 +10,74 @@ using Shop.Infrastructure;
 namespace Shop.Infrastructure.Migrations.DemoShop
 {
     [DbContext(typeof(DemoShopContext))]
-    [Migration("20190919040548_Initial")]
-    partial class Initial
+    [Migration("20210814232419_DemoShop")]
+    partial class DemoShop
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.6-servicing-10079")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
+                .HasAnnotation("ProductVersion", "2.2.6-servicing-10079")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("Shop.Core.Entities.Log", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
                         .HasColumnName("id")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<string>("ClientIp")
                         .IsRequired()
-                        .HasColumnName("clientIp")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("clientIp");
 
                     b.Property<string>("Header")
                         .IsRequired()
-                        .HasColumnName("header")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("header");
 
                     b.Property<string>("Host")
                         .IsRequired()
-                        .HasColumnName("host")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("host");
 
                     b.Property<string>("Method")
                         .IsRequired()
-                        .HasColumnName("method")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("method");
 
                     b.Property<string>("Path")
                         .IsRequired()
-                        .HasColumnName("path")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("path");
 
                     b.Property<string>("QueryString")
                         .IsRequired()
-                        .HasColumnName("queryString")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("queryString");
 
                     b.Property<string>("RequestBody")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
 
                     b.Property<int>("StatusCode")
-                        .HasColumnName("statusCode")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("int")
+                        .HasColumnName("statusCode");
 
                     b.Property<DateTime>("TransactionDate")
-                        .HasColumnName("transactionDate")
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("datetime2")
+                        .HasColumnName("transactionDate");
 
                     b.HasKey("Id");
 
@@ -78,39 +88,45 @@ namespace Shop.Infrastructure.Migrations.DemoShop
                 {
                     b.Property<int>("Codigo")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
                         .HasColumnName("codigo")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<string>("Marca")
                         .IsRequired()
-                        .HasColumnName("marca")
                         .HasMaxLength(50)
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("marca");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnName("nombre")
                         .HasMaxLength(60)
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(60)")
+                        .HasColumnName("nombre");
 
                     b.Property<decimal>("PrecioUnitario")
-                        .HasColumnName("precioUnitario")
-                        .HasColumnType("decimal(6, 2)");
+                        .HasColumnType("decimal(6,2)")
+                        .HasColumnName("precioUnitario");
 
                     b.Property<int>("Stock")
+                        .HasColumnType("int")
                         .HasColumnName("stock");
 
                     b.Property<string>("Tipo")
                         .IsRequired()
-                        .HasColumnName("tipo")
                         .HasMaxLength(25)
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(25)")
+                        .HasColumnName("tipo");
 
                     b.Property<string>("Unidades")
                         .IsRequired()
-                        .HasColumnName("unidades")
                         .HasMaxLength(15)
-                        .IsUnicode(false);
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(15)")
+                        .HasColumnName("unidades");
 
                     b.HasKey("Codigo")
                         .HasName("PK__Producto__40F9A2077F076D42");
